@@ -1,5 +1,17 @@
 {
-  "crons": [
-    { "path": "/api/cron/daily-ai-news", "schedule": "0 0 * * *" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-ai-news": {
+      "schedule": "0,30 8 * * *",
+      "timezone": "Asia/Shanghai",
+      "path": "/api/cron/daily-ai-news",
+      "requestMethod": "GET"
+    },
+    "daily-ai-news-verification": {
+      "schedule": "18 15 29 11 *",
+      "timezone": "Asia/Shanghai",
+      "path": "/api/cron/daily-ai-news",
+      "requestMethod": "GET"
+    }
+  }
 }
