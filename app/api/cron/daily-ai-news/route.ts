@@ -17,7 +17,7 @@ async function refreshNews(key: string) {
 
   const recent = state?.recent ?? [];
   const { articles, incomplete } = await collectArticles(now, new Set(recent.map(item => item.url)));
-  const stories = await writeEdition(articles, recent.map(item => item.title), key);
+  const stories = await writeEdition(articles, recent.map(item => item.title), today, key);
   if (!stories.length && incomplete) throw new Error('Too few eligible stories and some sources were unavailable');
   const previousEdition = state?.edition ?? null;
   const edition = stories.length ? { date: today, stories } : previousEdition;
@@ -25,6 +25,7 @@ async function refreshNews(key: string) {
 
   try {
     await saveNewsState({
+      formatVersion: 2,
       checkedOn: today,
       edition,
       archive: previousEdition && edition?.date !== previousEdition.date ? [previousEdition, ...archive] : archive,
@@ -40,7 +41,9 @@ async function refreshNews(key: string) {
   }
   revalidatePath('/');
   if (stories.length) revalidatePath('/ai-news');
-  return { status: stories.length ? 'published' : 'insufficient-qualifying-stories', count: stories.length };
+  const status = stories.length ? 'published' : 'insufficient-qualifying-stories';
+  console.info('[daily-ai-news]', { date: today, status, candidates: articles.length, count: stories.length });
+  return { status, count: stories.length };
 }
 
 export async function GET(request: Request) {

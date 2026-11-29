@@ -9,6 +9,7 @@ import type { Story } from './editor';
 type NewsEdition = { date: string; stories: Story[] };
 
 export type NewsState = {
+  formatVersion?: 2;
   checkedOn: string;
   edition: NewsEdition | null;
   archive?: NewsEdition[];
@@ -40,6 +41,7 @@ export function completeEditionForDate(edition: NewsEdition | null | undefined, 
 }
 
 function byPublicationDate(state: NewsState): NewsState {
+  if (state.formatVersion === 2) return state;
   const editions = [state.edition, ...(state.archive ?? [])].filter(edition => edition !== null);
   if (editions.every(edition => edition.stories.every(story => story.date === edition.date))) return state;
 

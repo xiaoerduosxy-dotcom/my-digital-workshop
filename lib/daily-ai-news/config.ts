@@ -1,6 +1,7 @@
 export const editorialRules = {
   timeZone: 'Asia/Shanghai',
   storiesPerEdition: 3,
+  lookbackHours: 72,
   summaryLength: { min: 80, max: 120 },
   topics: {
     'AI 产品': '优先选择有新使用场景、新交互方式或新工作流程的 AI 产品。说明读者能尝试或借鉴什么。',
@@ -10,14 +11,32 @@ export const editorialRules = {
   exclusions: '跳过传闻、纯营销、旧闻、小修补和只有跑分变化却说不清实际意义的消息。同一件事的不同报道只选最接近一手出处的一条。',
 } as const;
 
-export const newsSources = [
+type NewsSource = {
+  name: string;
+  feed: string;
+  hosts: string[];
+  articleSelector?: string;
+  maxItems?: number;
+  titleFilter?: RegExp;
+};
+
+export const newsSources: NewsSource[] = [
   { name: 'OpenAI', feed: 'https://openai.com/news/rss.xml', hosts: ['openai.com', 'www.openai.com'] },
   { name: 'Google', feed: 'https://blog.google/innovation-and-ai/rss/', hosts: ['blog.google'] },
   { name: 'Google DeepMind', feed: 'https://deepmind.google/blog/rss.xml', hosts: ['deepmind.google', 'www.deepmind.google'] },
   { name: 'Hugging Face', feed: 'https://huggingface.co/blog/feed.xml', hosts: ['huggingface.co'] },
   { name: 'GitHub', feed: 'https://github.blog/ai-and-ml/feed/', hosts: ['github.blog'] },
   { name: 'Cursor', feed: 'https://cursor.com/changelog/rss.xml', hosts: ['cursor.com', 'www.cursor.com'] },
-] satisfies { name: string; feed: string; hosts: string[] }[];
+  { name: '量子位', feed: 'https://www.qbitai.com/feed', hosts: ['www.qbitai.com'], articleSelector: 'div.article', maxItems: 10 },
+  {
+    name: 'IT之家',
+    feed: 'https://www.ithome.com/rss/',
+    hosts: ['www.ithome.com'],
+    articleSelector: '#paragraph',
+    maxItems: 8,
+    titleFilter: /\b(?:AI|LLM|GPT|Gemini|Claude|DeepSeek|Qwen|OpenAI|Anthropic)\b|大模型|多模态|智能体|具身智能|机器人/iu,
+  },
+];
 
 const dateFormatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: editorialRules.timeZone,

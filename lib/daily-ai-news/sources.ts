@@ -1,5 +1,5 @@
 import { load } from 'cheerio';
-import { newsDate, newsSources } from './config';
+import { editorialRules, newsSources } from './config';
 
 type Source = (typeof newsSources)[number];
 type FeedItem = { source: Source; url: string; title: string; publishedAt: number };
@@ -8,7 +8,8 @@ export type NewsArticle = Omit<FeedItem, 'source'> & { source: string; body: str
 const FETCH_TIMEOUT = 8_000;
 const MAX_PAGE_BYTES = 5_000_000;
 const MAX_ITEMS_PER_SOURCE = 4;
-const MAX_BODY_LENGTH = 7_000;
+const MAX_CANDIDATES = 24;
+const MAX_BODY_LENGTH = 4_000;
 
 function cleanText(value: string) {
   return value.replace(/\s+/gu, ' ').trim();
@@ -62,7 +63,7 @@ async function getSourceText(url: string, source: Source) {
   throw new Error('Unsupported source URL or redirect');
 }
 
-async function readFeed(source: Source, now: number, today: string, excludedUrls: Set<string>) {
+async function readFeed(source: Source, now: number, earliest: number, excludedUrls: Set<string>) {
   const { content, url: feedUrl } = await getSourceText(source.feed, source);
   const $ = load(content, { xml: true });
   if (!$('rss, feed').length) throw new Error('Unrecognized feed');
@@ -75,18 +76,20 @@ async function readFeed(source: Source, now: number, today: string, excludedUrls
     const url = sourceUrl(link.attr('href') ?? link.text().trim(), source, feedUrl)?.href;
     const title = cleanText(load(item.children('title').first().text(), {}, false).text());
     const publishedAt = Date.parse(item.children('pubDate, published, dc\\:date').first().text());
-    if (!url || !title || seen.has(url) || !Number.isFinite(publishedAt) || publishedAt > now || newsDate(publishedAt) !== today) continue;
+    if (!url || !title || (source.titleFilter && !source.titleFilter.test(title)) || seen.has(url) ||
+        !Number.isFinite(publishedAt) || publishedAt > now || publishedAt < earliest) continue;
     seen.add(url);
     items.push({ source, url, title, publishedAt });
   }
-  return items.sort((a, b) => b.publishedAt - a.publishedAt).slice(0, MAX_ITEMS_PER_SOURCE);
+  return items.sort((a, b) => b.publishedAt - a.publishedAt).slice(0, source.maxItems ?? MAX_ITEMS_PER_SOURCE);
 }
 
 async function readArticle(item: FeedItem): Promise<NewsArticle> {
   const { content, url } = await getSourceText(item.url, item.source);
   const $ = load(content);
   $('script, style, noscript, nav, footer, aside, form, [aria-hidden="true"]').remove();
-  const main = $('article').first().length ? $('article').first() : $('main, [role="main"]').first();
+  const article = $(item.source.articleSelector ?? 'article').first();
+  const main = article.length ? article : $('main, [role="main"]').first();
   if (!main.length) throw new Error('Article content missing');
 
   const blocks = main.find('h1, h2, h3, p, li').map((_, element) => cleanText($(element).text())).get();
@@ -96,8 +99,8 @@ async function readArticle(item: FeedItem): Promise<NewsArticle> {
 }
 
 export async function collectArticles(now: number, excludedUrls: Set<string>) {
-  const today = newsDate(now);
-  const feeds = await Promise.allSettled(newsSources.map(source => readFeed(source, now, today, excludedUrls)));
+  const earliest = now - editorialRules.lookbackHours * 60 * 60 * 1000;
+  const feeds = await Promise.allSettled(newsSources.map(source => readFeed(source, now, earliest, excludedUrls)));
   const candidates = feeds.flatMap((result, index) => {
     if (result.status === 'fulfilled') return result.value;
     console.warn('[daily-ai-news] Feed unavailable:', newsSources[index].name, String(result.reason));
@@ -105,7 +108,9 @@ export async function collectArticles(now: number, excludedUrls: Set<string>) {
   });
   if (feeds.every(result => result.status === 'rejected')) throw new Error('No news feeds available');
 
-  const unique = [...new Map(candidates.map(item => [item.url, item])).values()];
+  const unique = [...new Map(candidates.map(item => [item.url, item])).values()]
+    .sort((a, b) => b.publishedAt - a.publishedAt)
+    .slice(0, MAX_CANDIDATES);
   const results = await Promise.allSettled(unique.map(readArticle));
   const articles = results.flatMap((result, index) => {
     if (result.status === 'fulfilled') return result.value;
