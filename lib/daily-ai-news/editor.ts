@@ -94,7 +94,8 @@ function validateEdition(result: EditorResponse, articles: NewsArticle[], paragr
       throw new Error('Unknown story category');
     }
     if (!title || title.length > 90) throw new Error('Story title must be 1–90 characters');
-    if (summaryLength < editorialRules.summaryLength.min - 10 || summaryLength > editorialRules.summaryLength.max + 15) {
+    // Model and product names can add many Latin characters without making the summary much longer to read.
+    if (summaryLength < 50 || summaryLength > 240) {
       throw new Error(`Story ${item.id} summary length ${summaryLength} is outside the requested range`);
     }
     const paragraphs = paragraphsByArticle[item.id - 1];
