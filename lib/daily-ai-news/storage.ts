@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { get, put } from '@vercel/blob';
+import { BlobNotFoundError, get, head, put } from '@vercel/blob';
 import launchEditions from '../../content/ai-news/launch-editions.json';
 import { editorialRules } from './config';
 import type { Story } from './editor';
@@ -60,14 +60,18 @@ function byPublicationDate(state: NewsState): NewsState {
   return { ...state, edition: edition ?? null, archive };
 }
 
-export async function readNewsState(): Promise<{ state: NewsState | null; etag?: string }> {
+export async function readNewsState(forUpdate = false): Promise<{ state: NewsState | null; etag?: string }> {
   const token = blobToken();
   if (token) {
+    // The write precondition uses the storage API's version, not the content response's ETag.
+    const metadata = forUpdate ? await head(BLOB_PATH, { token, abortSignal: AbortSignal.timeout(5_000) }).catch(error => {
+      if (!(error instanceof BlobNotFoundError)) throw error;
+    }) : undefined;
     const blob = await get(BLOB_PATH, { access: 'private', token, useCache: false, abortSignal: AbortSignal.timeout(7_000) });
     if (!blob) return { state: initialState };
     if (blob.statusCode !== 200) throw new Error('Unable to read latest edition');
     const state = await new Response(blob.stream).json() as NewsState;
-    return { state: byPublicationDate(state), etag: blob.blob.etag };
+    return { state: byPublicationDate(state), etag: metadata?.etag };
   }
   if (!newsStorageConfigured()) return { state: initialState };
 

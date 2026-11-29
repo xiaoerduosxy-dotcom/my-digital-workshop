@@ -12,7 +12,7 @@ let inProgress: Promise<{ status: string; count?: number }> | undefined;
 async function refreshNews(key: string) {
   const now = Date.now();
   const today = newsDate(now);
-  const { state, etag } = await readNewsState();
+  const { state, etag } = await readNewsState(true);
   if (state?.checkedOn === today && completeEditionForDate(state.edition, today)) return { status: 'already-checked' };
 
   const recent = state?.recent ?? [];
