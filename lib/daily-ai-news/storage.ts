@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BlobNotFoundError, get, head, put } from '@vercel/blob';
+import november28Edition from '../../content/ai-news/archive/2026-11-28.json';
 import launchEditions from '../../content/ai-news/launch-editions.json';
 import { editorialRules } from './config';
 import type { Story } from './editor';
@@ -20,13 +21,13 @@ const BLOB_PATH = 'daily-ai-news/latest.json';
 const LOCAL_DIR = join(process.cwd(), '.daily-ai-news');
 const LOCAL_PATH = join(LOCAL_DIR, 'latest.json');
 
-const initialState: NewsState = {
+const initialState = withArchiveBackfill({
   ...launchEditions,
   checkedOn: '',
   recent: [launchEditions.edition, ...launchEditions.archive].flatMap(({ stories }) =>
     stories.map(({ url, title }) => ({ url, title })),
   ),
-};
+});
 
 function blobToken() {
   return process.env.BLOB_READ_WRITE_TOKEN?.trim();
@@ -60,6 +61,19 @@ function byPublicationDate(state: NewsState): NewsState {
   return { ...state, edition: edition ?? null, archive };
 }
 
+function withArchiveBackfill(state: NewsState): NewsState {
+  const archive = state.archive ?? [];
+  if (state.edition?.date === november28Edition.date || archive.some(edition => edition.date === november28Edition.date)) return state;
+
+  const publishedUrls = new Set(state.recent.map(story => story.url));
+  const recoveredStories = november28Edition.stories.filter(story => !publishedUrls.has(story.url));
+  return {
+    ...state,
+    archive: [...archive, november28Edition].sort((a, b) => b.date.localeCompare(a.date)),
+    recent: [...state.recent, ...recoveredStories.map(({ url, title }) => ({ url, title }))],
+  };
+}
+
 export async function readNewsState(forUpdate = false): Promise<{ state: NewsState | null; etag?: string }> {
   const token = blobToken();
   if (token) {
@@ -71,12 +85,13 @@ export async function readNewsState(forUpdate = false): Promise<{ state: NewsSta
     if (!blob) return { state: initialState };
     if (blob.statusCode !== 200) throw new Error('Unable to read latest edition');
     const state = await new Response(blob.stream).json() as NewsState;
-    return { state: byPublicationDate(state), etag: metadata?.etag };
+    return { state: withArchiveBackfill(byPublicationDate(state)), etag: metadata?.etag };
   }
   if (!newsStorageConfigured()) return { state: initialState };
 
   try {
-    return { state: byPublicationDate(JSON.parse(await readFile(LOCAL_PATH, 'utf8')) as NewsState) };
+    const state = JSON.parse(await readFile(LOCAL_PATH, 'utf8')) as NewsState;
+    return { state: withArchiveBackfill(byPublicationDate(state)) };
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { state: null };
     throw error;

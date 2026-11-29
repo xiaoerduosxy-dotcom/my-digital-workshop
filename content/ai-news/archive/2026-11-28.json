@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-28",
+  "stories": [
+    {
+      "category": "AI 产品",
+      "source": "Riffkit",
+      "date": "2026-11-28",
+      "title": "Riffsheet 把参考视频拆成可复用的分镜清单",
+      "summary": "Riffkit 开源了短视频分析工具 Riffsheet。它在本机抽取画面并测量切镜、字幕和声音的时间点，再让编码助手根据画面写出逐镜解读，生成分镜报告和 JSON。创作者可以用它分析一条参考视频的节奏，再决定哪些镜头手法值得借鉴。",
+      "url": "https://github.com/riffkit/riffsheet"
+    },
+    {
+      "category": "模型进展",
+      "source": "Tesseracted Labs",
+      "date": "2026-11-28",
+      "title": "LLM.OS 让 Qwen3.5 直接在浏览器里运行",
+      "summary": "Tesseracted Labs 展示了浏览器端的模型推理工具 LLM.OS。量化权重下载后保存在浏览器里，Qwen3.5-2B 由 WebAssembly 引擎在本机 CPU 上运行，无需调用推理 API。它适合用来试验轻量网页助手，并观察本地推理对设备性能的要求。",
+      "url": "https://tesseracted.com/experiments-llm-os/"
+    },
+    {
+      "category": "AI 产品",
+      "source": "开源鸿蒙社区",
+      "date": "2026-11-28",
+      "title": "RoboOH 2.0 让机器人应用更容易跨硬件复用",
+      "summary": "开源鸿蒙社区在南京发布具身智能操作系统 RoboOH 2.0。新版用统一接口接入不同形态的机器人，并把模型推理、数据采集和运动控制放到同一套开发框架中。团队在切换轮式或四足等机器人本体时，可以复用部分上层应用逻辑，减少重复适配。",
+      "url": "https://gitcode.com/org/openharmony-robot/discussions/5"
+    }
+  ]
+}
