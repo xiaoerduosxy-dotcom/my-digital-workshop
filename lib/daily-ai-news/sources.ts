@@ -3,7 +3,7 @@ import { editorialRules, newsSources } from './config';
 
 type Source = (typeof newsSources)[number];
 type FeedItem = { source: Source; url: string; title: string; publishedAt: number };
-export type NewsArticle = Omit<FeedItem, 'source'> & { source: string; body: string };
+export type NewsArticle = Omit<FeedItem, 'source'> & { source: string; preferred?: boolean; body: string };
 
 const FETCH_TIMEOUT = 8_000;
 const MAX_PAGE_BYTES = 5_000_000;
@@ -19,7 +19,9 @@ function sourceUrl(value: string, source: Source, base = source.feed) {
   if (!value) return;
   try {
     const url = new URL(value, base);
-    if (url.protocol !== 'https:' || url.port || url.username || url.password || !source.hosts.includes(url.hostname)) return;
+    if (url.port || url.username || url.password || !source.hosts.includes(url.hostname)) return;
+    if (url.protocol === 'http:') url.protocol = 'https:';
+    if (url.protocol !== 'https:') return;
     url.hash = '';
     for (const name of [...url.searchParams.keys()]) {
       if (/^utm_|^(rss|ref|source)$/iu.test(name)) url.searchParams.delete(name);
@@ -95,7 +97,7 @@ async function readArticle(item: FeedItem): Promise<NewsArticle> {
   const blocks = main.find('h1, h2, h3, p, li').map((_, element) => cleanText($(element).text())).get();
   const body = [...new Set(blocks.filter(Boolean))].join('\n').slice(0, MAX_BODY_LENGTH);
   if (body.length < 200) throw new Error('Article text too short');
-  return { ...item, url, source: item.source.name, body };
+  return { ...item, url, source: item.source.name, preferred: item.source.preferred, body };
 }
 
 export async function collectArticles(now: number, excludedUrls: Set<string>) {
@@ -109,7 +111,7 @@ export async function collectArticles(now: number, excludedUrls: Set<string>) {
   if (feeds.every(result => result.status === 'rejected')) throw new Error('No news feeds available');
 
   const unique = [...new Map(candidates.map(item => [item.url, item])).values()]
-    .sort((a, b) => b.publishedAt - a.publishedAt)
+    .sort((a, b) => Number(Boolean(b.source.preferred)) - Number(Boolean(a.source.preferred)) || b.publishedAt - a.publishedAt)
     .slice(0, MAX_CANDIDATES);
   const results = await Promise.allSettled(unique.map(readArticle));
   const articles = results.flatMap((result, index) => {
