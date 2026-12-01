@@ -100,7 +100,7 @@ export default function Home() {
             <div className="bento-grid flex flex-col gap-8 lg:flex-row lg:items-center">
               <div className="relative z-20 flex-1 lg:pr-8">
                 <div className="mb-4">
-                  <span lang="en" className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-yellow)]/45 bg-[var(--accent-yellow)]/20 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-[var(--accent-yellow)] [paint-order:stroke_fill] [-webkit-text-stroke:0.75px_#765900]">
+                  <span lang="en" className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-yellow)]/45 bg-[var(--accent-yellow)]/20 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-[var(--accent-yellow)]">
                     <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--accent-yellow)]" />
                     SITE RECAP
                   </span>
