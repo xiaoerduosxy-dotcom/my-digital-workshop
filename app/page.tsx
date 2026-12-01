@@ -95,18 +95,11 @@ export default function Home() {
             </section>
 
           </div>
-          {/* ── 下半区：实战实验室，自然排布在首屏下方 ── */}
-          <section id="lab" className="lab-card bento-card neo-flat rounded-[32px] p-8 lg:p-10">
+          {/* ── 下半区：个人建站复盘 ── */}
+          <section id="lab" aria-labelledby="home-site-recap-title" className="lab-card bento-card neo-flat rounded-[32px] p-8 lg:p-10">
             <div className="bento-grid flex flex-col gap-8 lg:flex-row lg:items-center">
               <div className="relative z-20 flex-1 lg:pr-8">
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="neo-inset rounded-full px-3 py-1 font-mono text-xs font-semibold tracking-wide text-[var(--accent-yellow)]">
-                    LAB.ACTIVE
-                  </span>
-                </div>
-                <h2 className="mb-3 font-serif text-4xl font-bold">实战实验室</h2>
-                {/* 副标题改用紫色辅助色 */}
-                <h3 className="mb-5 font-serif text-xl font-medium text-[var(--accent-purple)]">个人建站复盘</h3>
+                <h2 id="home-site-recap-title" className="mb-5 font-serif text-4xl font-bold">个人建站复盘</h2>
                 <p className="mb-6 max-w-xl text-sm leading-relaxed text-[var(--text-sub)]">
                   打破产品与研发的边界，记录如何通过 Vibe Coding（Cursor + 大模型）从零构建这个个人网站，完成从想法到上线的全链路 MVP 闭环。
                 </p>

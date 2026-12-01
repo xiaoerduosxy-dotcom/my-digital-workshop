@@ -4,8 +4,8 @@ import petStyles from './workshop-pet.module.css';
 
 export const WORKSHOP_NAV = [
   { href: '/about', label: '关于我', caption: 'ABOUT' },
-  { href: '/lab', label: '实战实验室', caption: 'AI LAB' },
   { href: '/insights', label: '行业见解', caption: 'INSIGHTS' },
+  { href: '/lab', label: '个人建站复盘', caption: 'SITE RECAP' },
 ] as const;
 
 export default function WorkshopSidebar({ variant = 'home' }: { variant?: 'home' | 'chat' }) {

@@ -27,7 +27,7 @@ const TIMELINE = [
   { day: 'Day 0', event: '产生想法，和 Gemini 反复讨论方案架构与内容规划' },
   { day: 'Day 1–2', event: '技术选型确定，搭建 Next.js 基础框架与路由结构' },
   { day: 'Day 3–4', event: '视觉风格确定，Neomorphism 设计系统从零建立' },
-  { day: 'Day 5–6', event: '行业洞察 + 实战实验室模块开发，音频播放器接入' },
+  { day: 'Day 5–6', event: '开发行业洞察和个人建站复盘模块，接入音频播放器' },
   { day: 'Day 7', event: '联调上线，第一版 MVP 完成' },
 ];
 
@@ -52,7 +52,7 @@ const PAIN_POINTS = [
   },
   {
     tag: '⚠️ 卡点三',
-    title: '实战实验室的内容方向',
+    title: '复盘模块的内容方向',
     body: [
       '做完网站后，这个模块放什么、怎么持续更新，想了很久。',
       '是只记录这个网站本身的建站经历，还是成为一个更大的 Vibe Coding 实验场？目前的答案：两者都要，但分阶段来。先把建站复盘做扎实，然后让这个模块随着探索新项目而自然生长。',
@@ -99,7 +99,7 @@ function Callout({ children }: { children: React.ReactNode }) {
       }}
     >
       <div className="font-mono text-[9px] text-[var(--accent-purple)] uppercase tracking-widest mb-2">
-        // 关键结论
+        {'// 关键结论'}
       </div>
       <p className="text-sm leading-relaxed text-[var(--text-sub)]">{children}</p>
     </div>
@@ -184,7 +184,7 @@ export default function LabPage() {
           </Link>
           <span className="font-serif text-lg font-bold">Jerry.</span>
           <span className="font-mono text-[10px] text-[var(--text-sub)] uppercase tracking-widest hidden sm:block">
-            Lab
+            Site Recap
           </span>
         </div>
       </header>
@@ -207,14 +207,9 @@ export default function LabPage() {
               }}
             />
             <div className="relative">
-              <div className="flex items-center gap-3 mb-6 flex-wrap">
-                <span className="neo-inset rounded-full px-3 py-1 font-mono text-xs font-semibold tracking-wide text-[var(--accent-yellow)]">
-                  LAB.ACTIVE
-                </span>
-                <span className="font-mono text-[10px] text-[var(--accent-purple)] uppercase tracking-widest">
-                  // 实战实验室 · 建站复盘
-                </span>
-              </div>
+              <p className="mb-6 font-mono text-[10px] text-[var(--accent-purple)] tracking-widest">
+                个人建站复盘
+              </p>
               <h1 className="font-serif text-5xl lg:text-6xl font-black leading-tight mb-4">
                 用 Vibe Coding
                 <br />
@@ -323,7 +318,7 @@ export default function LabPage() {
               <div className="space-y-5">
                 <div className="neo-flat rounded-[28px] p-8 lg:p-10 space-y-4 text-[15px] leading-relaxed text-[var(--text-sub)]">
                   <p>
-                    技术方向是和 Gemini 反复讨论出来的。我不是让它直接给答案，而是把我的情况、约束和目标描述清楚，再问"哪个方向性价比最高"。
+                    技术方向是和 Gemini 反复讨论出来的。我不是让它直接给答案，而是把我的情况、约束和目标描述清楚，再问&quot;哪个方向性价比最高&quot;。
                   </p>
                   <p>
                     最终定下：
@@ -494,7 +489,7 @@ export default function LabPage() {
             <div className="flex items-center gap-3 mb-8">
               <h2 className="font-serif text-3xl font-bold">技术栈</h2>
               <span className="font-mono text-[10px] text-[var(--text-sub)] uppercase tracking-widest">
-                // STACK
+                {'// STACK'}
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
@@ -596,7 +591,7 @@ export default function LabPage() {
             />
             <div className="relative">
               <div className="font-mono text-[9px] text-[var(--text-sub)] uppercase tracking-widest mb-5">
-                // 持续更新中
+                {'// 持续更新中'}
               </div>
               <h2 className="font-serif text-3xl lg:text-4xl font-black mb-3">你也可以做到</h2>
               <p className="text-[15px] text-[var(--text-sub)] mb-8 max-w-md mx-auto leading-relaxed">

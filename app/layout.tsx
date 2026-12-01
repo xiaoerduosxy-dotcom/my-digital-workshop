@@ -26,7 +26,7 @@ const notoSerifSC = Noto_Serif_SC({
 
 export const metadata: Metadata = {
   title: "数字造物工坊",
-  description: "新拟态个人站点 - AI LAB 与行业洞察",
+  description: "新拟态个人站点 - 个人建站复盘与行业洞察",
 };
 
 export default function RootLayout({

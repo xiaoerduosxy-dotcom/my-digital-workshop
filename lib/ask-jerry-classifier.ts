@@ -46,7 +46,7 @@ export function replyForRoute(route: AskRoute, previousTopic?: AskTopic): Classi
       return { intent: 'capabilities', action: 'answer', reply: scopeReply };
     case 'profile-highlights':
       return { intent: 'profile-highlights', action: 'answer', reply: {
-        text: '我是学美术出身的，后来做过 C 端移动产品、B 端政企安全和 AI 应用。我把这个数字工坊从想法做到上线，也在「实战实验室」写下了建站过程。想看工作里的例子，可以从「关于我」的智能问数案例看起。',
+        text: '我是学美术出身的，后来做过 C 端移动产品、B 端政企安全和 AI 应用。我把这个数字工坊从想法做到上线，也在「个人建站复盘」写下了建站过程。想看工作里的例子，可以从「关于我」的智能问数案例看起。',
         link: about,
       } };
     case 'career':
@@ -72,7 +72,7 @@ export function replyForRoute(route: AskRoute, previousTopic?: AskTopic): Classi
       } };
     case 'lab':
       return { intent: 'navigation', action: 'link', reply: {
-        text: '我把这个网站是怎么做出来的，写在了「实战实验室」的建站复盘里。',
+        text: '我在「个人建站复盘」里记录了这个网站从想法到上线的过程。',
         link: { href: '/lab', label: '看建站复盘' },
       } };
     case 'insights':
