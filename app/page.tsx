@@ -100,13 +100,14 @@ export default function Home() {
             <div className="bento-grid flex flex-col gap-8 lg:flex-row lg:items-center">
               <div className="relative z-20 flex-1 lg:pr-8">
                 <div className="mb-4">
-                  <span lang="en" className="inline-flex rounded-full border border-[var(--accent-yellow)]/45 bg-[var(--accent-yellow)]/20 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-[#755600]">
+                  <span lang="en" className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-yellow)]/45 bg-[var(--accent-yellow)]/20 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-[var(--accent-yellow)] [paint-order:stroke_fill] [-webkit-text-stroke:0.75px_#765900]">
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--accent-yellow)]" />
                     SITE RECAP
                   </span>
                   <h2 id="home-site-recap-title" className="mt-3 font-serif text-[clamp(1.875rem,3vw,2.25rem)] font-bold leading-tight">
                     个人建站复盘
                   </h2>
-                  <p className="mt-2 text-balance text-base font-medium text-[#57446e] sm:text-lg">
+                  <p className="mt-2 text-balance text-base font-medium text-[#5e4b75] sm:text-lg">
                     把 AI 做进网站，从资讯自动整理、访客问答到健身探索
                   </p>
                 </div>
@@ -115,7 +116,7 @@ export default function Home() {
                 </p>
                 <Link
                   href="/lab"
-                  className="neo-btn inline-block rounded-2xl px-7 py-4 font-medium text-[#57446e] transition hover:text-[#35224d]"
+                  className="neo-btn inline-block rounded-2xl px-7 py-4 font-medium text-[#5e4b75] transition hover:text-[#3c2954]"
                 >
                   查看复盘文档
                 </Link>
