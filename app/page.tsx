@@ -99,13 +99,23 @@ export default function Home() {
           <section id="lab" aria-labelledby="home-site-recap-title" className="lab-card bento-card neo-flat rounded-[32px] p-8 lg:p-10">
             <div className="bento-grid flex flex-col gap-8 lg:flex-row lg:items-center">
               <div className="relative z-20 flex-1 lg:pr-8">
-                <h2 id="home-site-recap-title" className="mb-5 font-serif text-4xl font-bold">个人建站复盘</h2>
+                <div className="mb-4">
+                  <span lang="en" className="inline-flex rounded-full border border-[var(--accent-yellow)]/45 bg-[var(--accent-yellow)]/20 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-[#755600]">
+                    SITE RECAP
+                  </span>
+                  <h2 id="home-site-recap-title" className="mt-3 font-serif text-[clamp(1.875rem,3vw,2.25rem)] font-bold leading-tight">
+                    个人建站复盘
+                  </h2>
+                  <p className="mt-2 text-balance text-base font-medium text-[#57446e] sm:text-lg">
+                    把 AI 做进网站，从资讯自动整理、访客问答到健身探索
+                  </p>
+                </div>
                 <p className="mb-6 max-w-xl text-sm leading-relaxed text-[var(--text-sub)]">
-                  打破产品与研发的边界，记录如何通过 Vibe Coding（Cursor + 大模型）从零构建这个个人网站，完成从想法到上线的全链路 MVP 闭环。
+                  我用 Cursor 和大模型搭建了这个网站。这篇复盘记录了技术选型、开发中遇到的卡点，以及从想法到上线的过程。
                 </p>
                 <Link
                   href="/lab"
-                  className="neo-btn inline-block rounded-2xl px-7 py-4 font-medium text-[var(--accent-purple)] transition hover:text-[var(--accent-yellow)]"
+                  className="neo-btn inline-block rounded-2xl px-7 py-4 font-medium text-[#57446e] transition hover:text-[#35224d]"
                 >
                   查看复盘文档
                 </Link>
