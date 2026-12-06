@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Ref } from 'react';
 import { arrival, exhibitIds, galleryRoute, galleryView, line, polygon, project, sites, stairPoint, stairs, startPoint, treads, type Exhibit, type Floor, type GalleryRegion, type Point, type Point3, type Stair } from './gallery-geometry';
 import styles from './gallery.module.css';
@@ -285,18 +286,27 @@ function Hall({ exhibit, focused, highlighted, onEnter, onPreview }: {
 function DistantTowers() {
   return (
     <>
-        <Block x={-27} y={141} z={135} width={33} length={38} thickness={135} colors={PALETTE.ai} />
-        <Dome x={-10} y={160} z={148} width={29} />
-        <Block x={174} y={-34} z={139} width={27} length={47} thickness={139} colors={PALETTE.entrance} />
-        <Dome x={188} y={-12} z={154} width={26} />
-        <Block x={314} y={27} z={122} width={31} length={50} thickness={122} colors={PALETTE.ai} />
-        <Block x={317} y={32} z={139} width={25} length={40} thickness={17} colors={PALETTE.step} />
-        <Dome x={330} y={53} z={154} width={24} />
+      <Block x={-27} y={141} z={135} width={33} length={38} thickness={135} colors={PALETTE.ai} />
+      <Dome x={-10} y={160} z={148} width={29} />
+      <Block x={174} y={-34} z={139} width={27} length={47} thickness={139} colors={PALETTE.entrance} />
+      <Dome x={188} y={-12} z={154} width={26} />
     </>
   );
 }
 
-function DistantCourt() {
+function GamesTower() {
+  return (
+    <>
+      <Block x={314} y={27} z={122} width={31} length={50} thickness={122} colors={PALETTE.ai} />
+      <Block x={317} y={32} z={139} width={25} length={40} thickness={17} colors={PALETTE.step} />
+      <Dome x={330} y={53} z={154} width={24} />
+    </>
+  );
+}
+
+function DistantCourt({ gamesEntrance }: { gamesEntrance: boolean }) {
+  const tower = <g className={styles.gamesTower} aria-hidden="true"><GamesTower /></g>;
+
   return (
     <g className={styles.atmosphere}>
       <g mask="url(#gallery-sun-mask)">
@@ -313,8 +323,13 @@ function DistantCourt() {
         <circle cx="169" cy="164" r="2" /><circle cx="299" cy="117" r="2" /><circle cx="384" cy="95" r="1.4" />
         <circle cx="747" cy="185" r="2.4" /><circle cx="706" cy="308" r="1.8" /><circle cx="102" cy="368" r="2" />
       </g>
-      <g className={styles.distantTowers} opacity=".3">
-        <DistantTowers />
+      <g className={styles.distantTowers}>
+        <g opacity=".3"><DistantTowers /></g>
+        {gamesEntrance ? (
+          <Link href="/about/games" prefetch={false} aria-label="小游戏" className={styles.gamesEntrance}>
+            {tower}
+          </Link>
+        ) : tower}
       </g>
     </g>
   );
@@ -349,7 +364,9 @@ function CourtFloor() {
   return (
     <>
       <ellipse cx="425" cy="548" rx="348" ry="65" fill="#8598bb" opacity=".31" filter="url(#gallery-shadow)" />
-      <Block x={-13} y={-4} z={0} width={343} length={353} thickness={12} colors={PALETTE.garden} />
+      <g className={styles.courtBase}>
+        <Block x={-13} y={-4} z={0} width={343} length={353} thickness={12} colors={PALETTE.garden} />
+      </g>
       <Block x={74} y={166} z={6} width={111} length={72} thickness={6} colors={PALETTE.step} />
       <Block x={80} y={172} z={6.1} width={99} length={60} thickness={1} colors={['#a4cdd4', '#9bbdcd', '#91a9ca']} />
       <path d={line(([[88,182,6.2],[170,182,6.2],[170,224,6.2],[88,224,6.2],[88,182,6.2]] as const).map(p => project(p)))}
@@ -392,14 +409,14 @@ function Arrival({ highlighted, onReturn, onPreview }: {
 
 const overviewTrails = exhibitIds.map(exhibit => line(galleryRoute(exhibit))).join(' ');
 
-export function GalleryArt({ travelerRef, destination, departure, focused, highlighted, onEnter, onPreview, onReturn }: {
+export function GalleryArt({ travelerRef, destination, departure, focused, highlighted, gamesEntrance, onEnter, onPreview, onReturn }: {
   travelerRef: Ref<SVGGElement>; destination: Exhibit | null; departure?: Exhibit; focused: boolean;
-  highlighted: GalleryRegion | null; onEnter?: (exhibit: Exhibit) => void;
+  highlighted: GalleryRegion | null; gamesEntrance: boolean; onEnter?: (exhibit: Exhibit) => void;
   onPreview?: PreviewRegion; onReturn?: () => void;
 }) {
   const target = focused ? destination : null;
   return (
-    <svg viewBox={VIEWBOX} className={styles.art} aria-hidden="true">
+    <svg viewBox={VIEWBOX} className={styles.art}>
       <defs>
         <filter id="gallery-silhouette" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
@@ -414,7 +431,7 @@ export function GalleryArt({ travelerRef, destination, departure, focused, highl
         </mask>
         <mask id="gallery-sun-mask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1500" height="1300" style={{ maskType: 'luminance' }}>
           <rect x="-300" y="-300" width="1500" height="1300" fill="white" />
-          <g filter="url(#gallery-silhouette)"><DistantTowers /></g>
+          <g filter="url(#gallery-silhouette)"><DistantTowers /><GamesTower /></g>
         </mask>
         <linearGradient id="gallery-roof" x2=".9" y2="1"><stop stopColor="#fff0bb" /><stop offset=".54" stopColor="#f5c6ad" /><stop offset="1" stopColor="#e1a0b5" /></linearGradient>
         <filter id="gallery-shadow" x="-.3" y="-.8" width="1.6" height="2.6"><feGaussianBlur stdDeviation="12" /></filter>
@@ -422,8 +439,8 @@ export function GalleryArt({ travelerRef, destination, departure, focused, highl
           <feColorMatrix type="matrix" values=".52 0 0 0 .42  0 .52 0 0 .435  0 0 .52 0 .463  0 0 0 1 0" />
         </filter>
       </defs>
-      <DistantCourt />
-      <g className={styles.world}>
+      <DistantCourt gamesEntrance={gamesEntrance} />
+      <g className={styles.world} aria-hidden="true">
         <g className={styles.scenery}>
           <CourtFloor />
           <Lookout />

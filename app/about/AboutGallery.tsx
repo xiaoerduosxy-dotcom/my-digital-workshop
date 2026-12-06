@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { GalleryArt, travelerFrame } from './GalleryArt';
 import { exhibitIds, galleryFocus, galleryRoute3D, galleryView, project, sites, type Exhibit, type GalleryRegion, type Point } from './gallery-geometry';
 import styles from './gallery.module.css';
 
-const exhibits = {
+const exhibits: Record<Exhibit, { name: string; label: string; title: string; description: string; href?: string }> = {
   design: {
     name: 'AI 健身',
     label: 'AI 健身 · 个人项目构想',
@@ -22,8 +23,9 @@ const exhibits = {
   garden: {
     name: '工作项目',
     label: '工作项目',
-    title: '智能问数，让业务人员自己查数',
-    description: '这是我参与的企业 AI 项目。我主要做问数后台的主题划分、字段说明和查询范围配置，让业务人员可以用自然语言查数据，不必自己写 SQL。',
+    title: '走进我的工作室',
+    description: '百思智能应用、AIDG、SDP、CRM。看看我参与过的工作项目，以及其中的思考与实践。',
+    href: '/about/work',
   },
   archive: {
     name: '帮我选',
@@ -31,7 +33,7 @@ const exhibits = {
     title: '今晚去上团课，坐地铁还是骑车？',
     description: '我经常在两个各有好处的选项之间来回想。我想做个小助手，把时间、花费和当下的偏好理清楚，再给出一个有理由、能执行的建议。',
   },
-} satisfies Record<Exhibit, { name: string; label: string; title: string; description: string }>;
+};
 
 const walkCycleLength = 64;
 const walkFrames = travelerFrame.columns * travelerFrame.rows - 1;
@@ -87,6 +89,7 @@ function markerStyle([x, y]: Point): CSSProperties {
 }
 
 export default function AboutGallery() {
+  const router = useRouter();
   const [phase, setPhase] = useState<Phase>('idle');
   const [journey, setJourney] = useState<{ to: Exhibit; from?: Exhibit } | null>(null);
   const [highlighted, setHighlighted] = useState<GalleryRegion | null>(null);
@@ -136,11 +139,21 @@ export default function AboutGallery() {
     setHighlighted(null);
     setJourney({ to: exhibit, from });
     const route = measureRoute(exhibit, from);
+    const href = exhibits[exhibit].href;
+    if (href) router.prefetch(href);
+
+    function arrive() {
+      if (href) {
+        router.push(href);
+        return;
+      }
+      busy.current = false;
+      setPhase('inside');
+    }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       place(route, route.length);
-      busy.current = false;
-      setPhase('inside');
+      arrive();
       return;
     }
 
@@ -154,10 +167,7 @@ export default function AboutGallery() {
       if (progress === 1) {
         place(route, route.length);
         setPhase('opening');
-        doorTimer.current = window.setTimeout(() => {
-          busy.current = false;
-          setPhase('inside');
-        }, 740);
+        doorTimer.current = window.setTimeout(arrive, 740);
         return;
       }
 
@@ -209,10 +219,6 @@ export default function AboutGallery() {
 
           <div className={styles.stage} data-phase={phase} data-destination={destination ?? undefined}
             data-focused={focused || undefined} style={camera?.style}>
-            <GalleryArt travelerRef={traveler} destination={destination} departure={journey?.from}
-              focused={focused} highlighted={highlighted}
-              onEnter={canExplore ? enter : undefined} onPreview={canExplore ? preview : undefined}
-              onReturn={phase === 'inside' ? backToGallery : undefined} />
             <div className={styles.hotspots} role="group" aria-label="选择展厅" hidden={phase === 'opening'}>
               {exhibitIds.map(exhibit => {
                 const marker = project(sites[exhibit].marker);
@@ -251,6 +257,10 @@ export default function AboutGallery() {
                 </span>
               </button>
             )}
+            <GalleryArt travelerRef={traveler} destination={destination} departure={journey?.from}
+              focused={focused} highlighted={highlighted} gamesEntrance={phase === 'idle'}
+              onEnter={canExplore ? enter : undefined} onPreview={canExplore ? preview : undefined}
+              onReturn={phase === 'inside' ? backToGallery : undefined} />
           </div>
 
           <footer className={styles.caption}>

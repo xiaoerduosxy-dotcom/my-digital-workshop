@@ -1,0 +1,44 @@
+.social { display: grid; gap: 19px; }
+.heading, .sectionTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.heading p { margin-top: 3px; color: var(--muted); font-size: .84rem; }
+.member { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
+.member select, .directory input { min-height: 36px; border: 1px solid #e1d9ec; border-radius: 8px; background: var(--sheet); color: var(--ink); }
+.member select { max-width: 165px; padding: 4px 8px; }
+.invitations, .directory, .ventures { padding: clamp(13px, 2vw, 20px); border: 1px solid #e8e1ee; border-radius: 13px; background: #faf8fc; }
+.sectionTop { margin-bottom: 13px; }
+.social h3 { font-size: .99rem; font-weight: 760; }
+.filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.filters button { min-height: 34px; padding: 4px 10px; border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-size: .77rem; }
+.filters button:hover, .filters button[aria-pressed='true'] { border-color: #d8caec; background: #f0e8fa; color: var(--accent); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 234px), 1fr)); gap: 11px; }
+.invite { display: grid; grid-template-rows: auto auto 1fr auto; gap: 5px; min-width: 0; padding: 12px; border: 1px solid var(--tint-border); border-radius: 10px; background: linear-gradient(145deg, var(--tint), var(--sheet) 85%); }
+.invite[data-group='leisure'] { --tint: #faedf3; --tint-border: #efd8e5; --caption: #853e62; }
+.invite[data-group='work'] { --tint: #eef0fb; --tint-border: #dce3f2; --caption: #435889; }
+.invite[data-group='business'] { --tint: #edf5eb; --tint-border: #dde9db; --caption: #3d6b48; }
+.inviteTop { display: flex; justify-content: space-between; align-items: center; gap: 7px; color: var(--caption); font-size: .72rem; font-weight: 760; }
+.avatarButton { display: inline-flex; width: 38px; height: 38px; border-radius: 8px; }
+.avatarButton > span { width: 100%; }
+.invite h4 { font-size: .97rem; font-weight: 760; }
+.invite p, .empty p, .noContacts, .datingHelp { color: var(--muted); font-size: .81rem; overflow-wrap: anywhere; }
+.inviteBottom { display: grid; gap: 5px; margin-top: 6px; padding-top: 7px; border-top: 1px solid var(--tint-border); }
+.inviteBottom small { color: var(--muted); font-size: .73rem; }
+.inviteBottom button, .pagination button { justify-self: start; min-height: 34px; padding: 3px 8px; border-radius: 6px; color: var(--accent); font-size: .8rem; font-weight: 750; }
+.inviteBottom button:hover, .pagination button:hover:not(:disabled) { background: #eee7f7; }
+.inviteBottom button span { margin-inline-start: 4px; }
+.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.directory { background: var(--sheet); }
+.directory h3 small { margin-inline-start: 3px; color: var(--muted); font-size: .76rem; }
+.directory input { width: min(220px, 100%); padding: 4px 8px; font-size: .8rem; }
+.directory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 7px; }
+.directory li button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; padding: 7px 8px; border: 1px solid #eae4ef; border-radius: 8px; text-align: left; background: #fbf9fd; }
+.directory li button:hover { border-color: #bba8d8; }
+.directory li button > span:first-child { width: 38px; }
+.directory strong, .directory li small { display: block; overflow-wrap: anywhere; }
+.directory strong { font-size: .85rem; }
+.directory li small { color: var(--muted); font-size: .72rem; }
+.directory li .bond { color: var(--accent); font-weight: 650; }
+.pagination { display: flex; align-items: center; justify-content: end; gap: 6px; margin-top: 8px; color: var(--muted); font-size: .77rem; }
+.pagination button:disabled { opacity: .5; }
+.ventures { background: #f5faf3; }
+.ventures ul { display: grid; gap: 7px; margin-top: 6px; }
+.ventures li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: #3d6949; font-size: .8rem; }

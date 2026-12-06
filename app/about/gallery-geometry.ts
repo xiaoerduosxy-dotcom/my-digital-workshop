@@ -1,6 +1,7 @@
 export type Point = readonly [number, number];
 export type Point3 = readonly [number, number, number];
-export type Exhibit = 'design' | 'ai' | 'garden' | 'archive';
+export const exhibitIds = ['design', 'ai', 'garden', 'archive'] as const;
+export type Exhibit = typeof exhibitIds[number];
 export type GalleryRegion = Exhibit | 'arrival';
 export type Floor = { x: number; y: number; z: number; width: number; length: number };
 type Building = Floor & { height: number };
@@ -101,8 +102,6 @@ const routes: Record<Exhibit, Point3[]> = {
   garden: [...entranceRoute, ...stairRoute(stairs.garden), [58, 142, 80], [53, 142, 80], doorstep('garden')],
   archive: [...aiLanding, ...stairRoute(stairs.archive), [112, 141, 205], doorstep('archive')],
 };
-
-export const exhibitIds = ['design', 'ai', 'garden', 'archive'] as const;
 
 export function galleryRoute3D(exhibit: Exhibit, from?: Exhibit) {
   const target = routes[exhibit];

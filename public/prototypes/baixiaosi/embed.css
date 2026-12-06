@@ -1,0 +1,133 @@
+/* Fit the original desktop prototype into the portfolio frame. */
+@media (max-width: 1080px) {
+  #root > div > aside {
+    width: 10.5rem;
+  }
+
+  #root > div > aside > div:first-child {
+    gap: .5rem;
+    padding-inline: .75rem;
+  }
+
+  #root > div > aside > nav {
+    padding-inline: .625rem;
+  }
+
+  #root > div > aside > nav button {
+    gap: .5rem;
+    padding-inline: .5rem;
+    white-space: nowrap;
+  }
+
+  #root > div > main {
+    padding-left: 10.5rem;
+  }
+
+  #root > div > main > :is(header, div) {
+    padding-inline: 1rem;
+  }
+
+  main [class~="grid-cols-[280px_minmax(0,1fr)]"] {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  main [class~="grid-cols-[minmax(380px,1fr)_minmax(380px,1fr)]"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main [class~="grid-cols-[1fr_120px_250px]"] {
+    grid-template-columns: minmax(0, 1fr) 2.75rem auto;
+    gap: .5rem;
+  }
+
+  main [class~="grid-cols-[1fr_240px]"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  main .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main [class~="grid-cols-[280px_minmax(0,1fr)]"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main [class~="grid-cols-[280px_minmax(0,1fr)]"] > .panel:first-child > div:last-child {
+    max-height: 9rem;
+    overflow: auto;
+  }
+
+  main [class~="grid-cols-[1fr_120px_250px]"] {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+  }
+
+  main [class~="grid-cols-[1fr_120px_250px]"] > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  main :is(.min-h-14.border-b, .panel.min-h-16, .panel > div:last-child.border-t) {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+}
+
+@media (max-width: 580px) {
+  #root > div > aside {
+    position: static;
+    width: auto;
+    border-right: 0;
+  }
+
+  #root > div > aside > div:first-child {
+    height: 3rem;
+  }
+
+  #root > div > aside > div:last-child {
+    display: none;
+  }
+
+  #root > div > aside > nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: .5rem;
+  }
+
+  #root > div > aside > nav > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  #root > div > aside > nav button {
+    width: auto;
+    height: 2.25rem;
+    margin: 0;
+  }
+
+  #root > div > main {
+    padding-left: 0;
+  }
+
+  #root > div > main > :is(header, div) {
+    padding-inline: .75rem;
+  }
+
+  main .grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main [class~="grid-cols-[1fr_240px]"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main label:has(input) {
+    max-width: 100%;
+  }
+}

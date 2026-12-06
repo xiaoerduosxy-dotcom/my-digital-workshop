@@ -1,0 +1,71 @@
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 177px), 1fr));
+  gap: 10px;
+}
+
+.project {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3d9ef;
+  border-radius: 11px;
+  background: var(--sheet);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.project:hover:not(:disabled) { transform: translateY(-3px); border-color: #a995c7; box-shadow: 0 7px 20px #37234e22; }
+.project:active:not(:disabled) { transform: translateY(0); }
+.project:disabled { background: #f1edf5; }
+.project:disabled .art { opacity: .72; }
+.projectText { display: grid; align-content: start; gap: 3px; padding: 9px 11px; }
+.projectText strong { color: var(--ink); font-size: .88rem; }
+.projectText span { color: var(--muted); font-size: .72rem; }
+.projectText small { color: var(--accent); font-size: .75rem; font-weight: 700; }
+
+.art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; background: #382744; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.art[data-motion='true'] { margin: 12px 0; border-radius: 10px; }
+.art[data-motion='true'] img { animation: nightclub-arrival .7s ease-out both; }
+.art[data-motion='true']::after { position: absolute; inset: 0; content: ''; pointer-events: none; }
+.art[data-motion='true'][data-scene='visit']::after {
+  inset: -40%;
+  background: conic-gradient(from 55deg at 50% 0, transparent 0 106deg, #78d5ef53 135deg, #c58bfb46 156deg, transparent 184deg);
+  mix-blend-mode: screen;
+  transform-origin: top;
+  animation: nightclub-spots 4.5s ease-in-out infinite alternate;
+}
+
+.art[data-motion='true'][data-scene='shift']::after {
+  background: linear-gradient(105deg, transparent 36%, #f7c48b62 50%, transparent 64%);
+  animation: nightclub-shift 1.7s ease-out both;
+}
+
+.art[data-motion='true'][data-scene='interview']::after {
+  background: radial-gradient(ellipse at 51% 48%, #ffc18c4d, transparent 65%);
+  animation: nightclub-lamp 1.8s ease-out both;
+}
+
+.art[data-motion='true'][data-scene^='host-']::after {
+  background: radial-gradient(ellipse at var(--glow-side) 12%, var(--glow-color), transparent 58%);
+  animation: nightclub-booth 4.8s ease-in-out infinite alternate;
+}
+
+.art[data-scene='host-man'] { --glow-side: 17%; --glow-color: #f79b814f; }
+.art[data-scene='host-woman'] { --glow-side: 84%; --glow-color: #91cdf263; }
+
+@keyframes nightclub-arrival { from { opacity: .5; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes nightclub-spots { from { opacity: .25; transform: rotate(-16deg); } to { opacity: .72; transform: rotate(20deg); } }
+@keyframes nightclub-shift { from { opacity: .8; transform: translateX(-90%); } to { opacity: 0; transform: translateX(90%); } }
+@keyframes nightclub-lamp { from { opacity: .15; } to { opacity: .66; } }
+@keyframes nightclub-booth { from { opacity: .24; transform: scale(.97); } to { opacity: .78; transform: scale(1.11); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .project { transition: none; }
+  .project:hover:not(:disabled) { transform: none; }
+  .art[data-motion='true'] img { animation: none; }
+  .art[data-motion='true']::after { display: none; }
+}
