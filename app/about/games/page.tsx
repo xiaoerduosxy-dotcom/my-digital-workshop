@@ -21,8 +21,9 @@ const games = [
     id: 'family-ledger',
     title: '岁岁人家',
     genre: '家族经营',
-    description: '在现代都市找工作、结识伴侣、组建家庭，看日子一天天往前走。',
+    description: '在现代都市找工作、结识伴侣、组建家庭，看日子一天天往前走。登录账号后进度自动保存在云端。',
     cover: cityCover,
+    href: 'https://suisui-pingan-49258.app.workbuddy.host/?sharecode=NH6SFNG346',
   },
 ];
 
@@ -36,10 +37,9 @@ export default function GamesPage() {
       <section className={styles.library} aria-labelledby="games-title">
         <h1 id="games-title">工坊小游戏</h1>
         <ul className={styles.games}>
-          {games.map(game => (
-            <li key={game.id}>
-              <Link className={styles.card} href={`/about/games/${game.id}`} data-game={game.id}
-                aria-labelledby={`${game.id}-title`} aria-describedby={`${game.id}-genre ${game.id}-description`}>
+          {games.map(game => {
+            const card = (
+              <>
                 <div className={styles.art}>
                   <Image src={game.cover} alt="" fill sizes="(max-width: 690px) calc(100vw - 36px), (max-width: 1192px) 46vw, 548px" />
                 </div>
@@ -49,9 +49,24 @@ export default function GamesPage() {
                   <p id={`${game.id}-description`} className={styles.description}>{game.description}</p>
                   <span className={styles.play} aria-hidden="true">进入游戏 <span>→</span></span>
                 </div>
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            const shared = {
+              className: styles.card,
+              'data-game': game.id,
+              'aria-labelledby': `${game.id}-title`,
+              'aria-describedby': `${game.id}-genre ${game.id}-description`,
+            };
+            return (
+              <li key={game.id}>
+                {'href' in game && game.href ? (
+                  <a {...shared} href={game.href} target="_blank" rel="noopener noreferrer">{card}</a>
+                ) : (
+                  <Link {...shared} href={`/about/games/${game.id}`}>{card}</Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
     </main>
